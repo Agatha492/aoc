@@ -1,0 +1,43 @@
+algoritmo "Fecho_Transitivo"
+
+var
+   matriz: vetor[1..10, 1..10] de inteiro
+   n, i, j, k: inteiro
+
+inicio
+
+   escreva("Quantidade de vertices: ")
+   leia(n)
+
+   escreval("Digite 1 para ligacao e 0 para ausencia de ligacao")
+
+   para i de 1 ate n faca
+      para j de 1 ate n faca
+         escreva("Ligacao ", i, " para ", j, ": ")
+         leia(matriz[i,j])
+      fimpara
+   fimpara
+
+   para k de 1 ate n faca
+      para i de 1 ate n faca
+         para j de 1 ate n faca
+
+            se matriz[i,k] = 1 e matriz[k,j] = 1 entao
+               matriz[i,j] <- 1
+            fimse
+
+         fimpara
+      fimpara
+   fimpara
+
+   escreval("")
+   escreval("=== FECHO TRANSITIVO ===")
+
+   para i de 1 ate n faca
+      para j de 1 ate n faca
+         escreva(matriz[i,j], " ")
+      fimpara
+      escreval("")
+   fimpara
+
+fimalgoritmo
