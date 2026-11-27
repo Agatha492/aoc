@@ -1,0 +1,37 @@
+algoritmo "Vertice_Isolado"
+
+var
+   matriz: vetor[1..10,1..10] de inteiro
+   n, i, j, grau: inteiro
+
+inicio
+
+   escreva("Quantidade de vertices: ")
+   leia(n)
+
+   para i de 1 ate n faca
+      para j de 1 ate n faca
+         escreva("Digite 0 ou 1: ")
+         leia(matriz[i,j])
+      fimpara
+   fimpara
+
+   para i de 1 ate n faca
+
+      grau <- 0
+
+      para j de 1 ate n faca
+         se matriz[i,j] = 1 entao
+            grau <- grau + 1
+         fimse
+      fimpara
+
+      se grau = 0 entao
+         escreval("Vertice ", i, " e isolado")
+      senao
+         escreval("Vertice ", i, " possui ", grau, " ligacoes")
+      fimse
+
+   fimpara
+
+fimalgoritmo
