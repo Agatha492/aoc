@@ -1,0 +1,55 @@
+algoritmo "Verificar_Ligacao"
+
+var
+   grafo: vetor[1..10, 1..10] de inteiro
+   n, i, j, ligacoes, a, b, origem, destino: inteiro
+
+inicio
+
+   escreva("Quantidade de vertices: ")
+   leia(n)
+
+   para i de 1 ate n faca
+      para j de 1 ate n faca
+         grafo[i,j] <- 0
+      fimpara
+   fimpara
+
+   escreva("Quantidade de ligacoes: ")
+   leia(ligacoes)
+
+   para i de 1 ate ligacoes faca
+
+      escreva("Origem: ")
+      leia(a)
+
+      escreva("Destino: ")
+      leia(b)
+
+      se a >= 1 e a <= n e b >= 1 e b <= n entao
+         grafo[a,b] <- 1
+      senao
+         escreval("Ligacao invalida!")
+      fimse
+
+   fimpara
+
+   escreva("Digite a origem que deseja consultar: ")
+   leia(origem)
+
+   escreva("Digite o destino: ")
+   leia(destino)
+
+   se origem >= 1 e origem <= n e destino >= 1 e destino <= n entao
+
+      se grafo[origem,destino] = 1 entao
+         escreval("Existe ligacao direta!")
+      senao
+         escreval("Nao existe ligacao direta!")
+      fimse
+
+   senao
+      escreval("Vertice invalido!")
+   fimse
+
+fimalgoritmo
