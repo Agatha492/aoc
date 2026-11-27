@@ -1,0 +1,39 @@
+algoritmo "Contar_Arestas"
+
+var
+   matriz: vetor[1..10,1..10] de inteiro
+   n, i, j, total: inteiro
+
+inicio
+
+   escreva("Quantidade de vertices: ")
+   leia(n)
+
+   para i de 1 ate n faca
+      para j de 1 ate n faca
+         matriz[i,j] <- 0
+      fimpara
+   fimpara
+
+   escreval("Digite 1 para ligacao e 0 para ausencia")
+
+   para i de 1 ate n faca
+      para j de 1 ate n faca
+         escreva("Ligacao ", i, " para ", j, ": ")
+         leia(matriz[i,j])
+      fimpara
+   fimpara
+
+   total <- 0
+
+   para i de 1 ate n faca
+      para j de i + 1 ate n faca
+         se matriz[i,j] = 1 entao
+            total <- total + 1
+         fimse
+      fimpara
+   fimpara
+
+   escreval("Total de arestas: ", total)
+
+fimalgoritmo
