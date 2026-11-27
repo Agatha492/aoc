@@ -1,0 +1,36 @@
+grafo = {}
+
+quantidade = int(input("Quantos vértices existem? "))
+
+for i in range(quantidade):
+    nome = input("Digite o nome do vértice: ")
+    grafo[nome] = []
+
+ligacoes = int(input("Quantas ligações existem? "))
+
+for i in range(ligacoes):
+    a = input("Primeiro vértice: ")
+    b = input("Segundo vértice: ")
+
+    if a in grafo and b in grafo and a != b:
+        grafo[a].append(b)
+        grafo[b].append(a)
+    else:
+        print("Ligação inválida!")
+
+print("\n--- GRAU DOS VÉRTICES ---")
+
+maior_grau = -1
+maior_vertice = ""
+
+for vertice in grafo:
+    grau = len(grafo[vertice])
+
+    print(vertice, "possui", grau, "ligações")
+
+    if grau > maior_grau:
+        maior_grau = grau
+        maior_vertice = vertice
+
+print("\nMaior grau:", maior_vertice)
+print("Quantidade de ligações:", maior_grau)
